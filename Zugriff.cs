@@ -198,7 +198,8 @@ namespace diNo
     {
       eigeneFaecher = new List<Fach>();
       var ta = new FachTableAdapter();
-      diNoDataSet.FachDataTable dtFach = SiehtAlles ? ta.GetData() : ta.GetDataByLehrerId(lehrer.Id);
+      //diNoDataSet.FachDataTable dtFach = SiehtAlles ? ta.GetData() : ta.GetDataByLehrerId(lehrer.Id);
+      diNoDataSet.FachDataTable dtFach = ta.GetDataByLehrerId(lehrer.Id);
       foreach (var fRow in dtFach)
       {
         Fach f = new Fach(fRow);
