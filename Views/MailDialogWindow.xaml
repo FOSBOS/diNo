@@ -1,7 +1,7 @@
 <Window x:Class="diNo.Views.MailDialogWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Mail versenden" Height="520" Width="780"
+        Title="Mail versenden" Height="571" Width="780"
         WindowStartupLocation="CenterScreen" FontSize="14">
   <Grid Margin="12">
     <Grid.ColumnDefinitions>
@@ -41,7 +41,7 @@
         </StackPanel>
       </GroupBox>
 
-      <CheckBox Content="Anhang zippen und verschlüsseln (Pw=FB-jjjjmmtt)" IsChecked="{Binding IsZip}" Margin="0,14,0,0" />
+      <CheckBox Content="Anhang zippen und verschlüsseln (Pw=FB-jjjjmmtt)" IsChecked="{Binding IsZip}" Margin="0,14,0,0" IsEnabled="False" />
     </StackPanel>
 
     <Grid Grid.Column="1" Margin="16,0,0,0">

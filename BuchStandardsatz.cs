@@ -31,9 +31,8 @@ namespace diNo
     public Buch Buch => Buecher.Instance.Find(data.BuchId);
 
     // Fachkürzel, mit denen Französisch- bzw. Spanisch-Kurse im Fach/Kurs-Datenmodell geführt werden
-    // (siehe Schueler.cs MeldeAn/MeldeAb, ErzeugeExcelDateien.cs). "F-Wi"/"Ffg" sind die
-    // fortgeführt-Varianten von Französisch; für Spanisch gibt es keine entsprechende Variante.
-    private static readonly string[] franzoesischKuerzel = { "F", "F-Wi", "Ffg" };
+    // "Ffg" haben aktuell kein Buch
+    private static readonly string[] franzoesischKuerzel = { "F" };
     private static readonly string[] spanischKuerzel = { "Sp" };
 
     private static Zweig CharToZweig(string c)
@@ -63,8 +62,8 @@ namespace diNo
       if (Schulart == diNo.Schulart.Spanisch)
         return schueler.Kurse.Any(k => spanischKuerzel.Contains(k.getFach.Kuerzel));
 
-      if (Schulart.HasValue && Schulart.Value != klasse.Schulart) return false;
-      if (Zweig.HasValue && Zweig.Value != klasse.Zweig) return false;
+      if (Schulart.HasValue && Schulart.Value != schueler.Schulart) return false;
+      if (Zweig.HasValue && Zweig.Value != schueler.Zweig) return false;
       return true;
     }
   }

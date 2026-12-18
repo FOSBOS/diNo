@@ -190,6 +190,11 @@ namespace diNo
       }
     }
 
+    public Schulart Schulart
+    {
+      get { return Data.Schulart == "B" ? Schulart.BOS : Schulart.FOS; }
+    }
+
     /// <summary>
     /// Ob der Schüler Notenschutz hat
     /// </summary>
@@ -204,7 +209,7 @@ namespace diNo
        {
           return (Data.LRSStoerung ? "Notenschutz" : "")
             + (Data.LRSStoerung && Data.LRSZuschlagMax > 0 ? ", " : "")
-            + (Data.LRSZuschlagMax > 0 ? "Zeitzuschlag von " + Data.LRSZuschlagMin + "% bis " + Data.LRSZuschlagMax + "%" : "");
+            + (Data.LRSZuschlagMax > 0 ? "Zeitzuschlag " + Data.LRSZuschlagMax + "%" : "");
         }
     }
     /// <summary>
